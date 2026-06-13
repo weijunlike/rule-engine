@@ -1,9 +1,9 @@
 <?php
 
-namespace Hejunjie\PromotionEngine\Contracts;
+namespace Mcjy\RuleEngine\Contracts;
 
-use Hejunjie\PromotionEngine\Models\Cart;
-use Hejunjie\PromotionEngine\Models\User;
+use Mcjy\RuleEngine\Models\Cart;
+use Mcjy\RuleEngine\Models\User;
 
 interface PromotionCalculatorInterface
 {

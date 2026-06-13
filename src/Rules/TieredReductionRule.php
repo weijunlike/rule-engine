@@ -1,15 +1,15 @@
 <?php
 
-namespace Hejunjie\PromotionEngine\Rules;
+namespace Mcjy\RuleEngine\Rules;
 
-use Hejunjie\PromotionEngine\Contracts\PromotionRuleInterface;
-use Hejunjie\PromotionEngine\Models\Cart;
-use Hejunjie\PromotionEngine\Models\User;
-use Hejunjie\PromotionEngine\PromotionResult;
+use Mcjy\RuleEngine\Contracts\PromotionRuleInterface;
+use Mcjy\RuleEngine\Models\Cart;
+use Mcjy\RuleEngine\Models\User;
+use Mcjy\RuleEngine\PromotionResult;
 
 /**
  * 折扣规则：阶梯满 X 元减 Y 元（例：满 100 减 10，满 200 减 30，满 500 减 80（取最高档））
- * @package Hejunjie\PromotionEngine\Rules
+ * @package Mcjy\RuleEngine\Rules
  */
 class TieredReductionRule implements PromotionRuleInterface
 {

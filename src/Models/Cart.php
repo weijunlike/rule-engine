@@ -1,6 +1,6 @@
 <?php
 
-namespace Hejunjie\PromotionEngine\Models;
+namespace Mcjy\RuleEngine\Models;
 
 class Cart
 {

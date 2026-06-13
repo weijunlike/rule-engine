@@ -1,15 +1,15 @@
 <?php
 
-namespace Hejunjie\PromotionEngine\Rules;
+namespace Mcjy\RuleEngine\Rules;
 
-use Hejunjie\PromotionEngine\Contracts\PromotionRuleInterface;
-use Hejunjie\PromotionEngine\Models\Cart;
-use Hejunjie\PromotionEngine\Models\User;
-use Hejunjie\PromotionEngine\PromotionResult;
+use Mcjy\RuleEngine\Contracts\PromotionRuleInterface;
+use Mcjy\RuleEngine\Models\Cart;
+use Mcjy\RuleEngine\Models\User;
+use Mcjy\RuleEngine\PromotionResult;
 
 /**
  * 折扣规则：满 X 元打 Z 折（例：满 200 打 8 折）
- * @package Hejunjie\PromotionEngine\Rules
+ * @package Mcjy\RuleEngine\Rules
  */
 class FullDiscountRule implements PromotionRuleInterface
 {

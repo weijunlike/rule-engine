@@ -1,18 +1,18 @@
 <?php
 
-namespace Hejunjie\PromotionEngine;
+namespace Mcjy\RuleEngine;
 
-use Hejunjie\PromotionEngine\Contracts\PromotionCalculatorInterface;
-use Hejunjie\PromotionEngine\Contracts\PromotionRuleInterface;
-use Hejunjie\PromotionEngine\Models\Cart;
-use Hejunjie\PromotionEngine\Models\User;
-use Hejunjie\PromotionEngine\Calculators\IndependentCalculator;
-use Hejunjie\PromotionEngine\Calculators\SequentialCalculator;
-use Hejunjie\PromotionEngine\Calculators\LockCalculator;
+use Mcjy\RuleEngine\Contracts\PromotionCalculatorInterface;
+use Mcjy\RuleEngine\Contracts\PromotionRuleInterface;
+use Mcjy\RuleEngine\Models\Cart;
+use Mcjy\RuleEngine\Models\User;
+use Mcjy\RuleEngine\Calculators\IndependentCalculator;
+use Mcjy\RuleEngine\Calculators\SequentialCalculator;
+use Mcjy\RuleEngine\Calculators\LockCalculator;
 
 /**
  * 促销引擎类
- * @package Hejunjie\PromotionEngine
+ * @package Mcjy\RuleEngine
  */
 class PromotionEngine
 {

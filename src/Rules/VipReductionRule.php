@@ -1,15 +1,15 @@
 <?php
 
-namespace Hejunjie\PromotionEngine\Rules;
+namespace Mcjy\RuleEngine\Rules;
 
-use Hejunjie\PromotionEngine\Contracts\PromotionRuleInterface;
-use Hejunjie\PromotionEngine\Models\Cart;
-use Hejunjie\PromotionEngine\Models\User;
-use Hejunjie\PromotionEngine\PromotionResult;
+use Mcjy\RuleEngine\Contracts\PromotionRuleInterface;
+use Mcjy\RuleEngine\Models\Cart;
+use Mcjy\RuleEngine\Models\User;
+use Mcjy\RuleEngine\PromotionResult;
 
 /**
  * 折扣规则：VIP 用户享受立减（例：VIP 下单减 5 元）
- * @package Hejunjie\PromotionEngine\Rules
+ * @package Mcjy\RuleEngine\Rules
  */
 class VipReductionRule implements PromotionRuleInterface
 {

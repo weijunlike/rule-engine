@@ -1,14 +1,14 @@
 <?php
 
-namespace Hejunjie\PromotionEngine\Contracts;
+namespace Mcjy\RuleEngine\Contracts;
 
-use Hejunjie\PromotionEngine\Models\Cart;
-use Hejunjie\PromotionEngine\Models\User;
-use Hejunjie\PromotionEngine\PromotionResult;
+use Mcjy\RuleEngine\Models\Cart;
+use Mcjy\RuleEngine\Models\User;
+use Mcjy\RuleEngine\PromotionResult;
 
 /**
  * 促销规则接口
- * @package Hejunjie\PromotionEngine
+ * @package Mcjy\RuleEngine
  */
 interface PromotionRuleInterface
 {

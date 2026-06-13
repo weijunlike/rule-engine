@@ -1,10 +1,10 @@
 <?php
 
-namespace Hejunjie\PromotionEngine;
+namespace Mcjy\RuleEngine;
 
 /**
  * 促销结果类
- * @package Hejunjie\PromotionEngine
+ * @package Mcjy\RuleEngine
  */
 class PromotionResult
 {

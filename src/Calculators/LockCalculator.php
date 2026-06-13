@@ -1,10 +1,10 @@
 <?php
 
-namespace Hejunjie\PromotionEngine\Calculators;
+namespace Mcjy\RuleEngine\Calculators;
 
-use Hejunjie\PromotionEngine\Contracts\PromotionCalculatorInterface;
-use Hejunjie\PromotionEngine\Models\Cart;
-use Hejunjie\PromotionEngine\Models\User;
+use Mcjy\RuleEngine\Contracts\PromotionCalculatorInterface;
+use Mcjy\RuleEngine\Models\Cart;
+use Mcjy\RuleEngine\Models\User;
 
 class LockCalculator implements PromotionCalculatorInterface
 {

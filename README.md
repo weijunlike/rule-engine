@@ -1,22 +1,20 @@
-# 🛒 hejunjie/promotion-engine
+# 🛒 mcjy/rule-engine
 
 <div align="center">
   <a href="./README.md">English</a>｜<a href="./README.zh-CN.md">简体中文</a>
   <hr width="50%"/>
 </div>
 
-A **flexible and scalable** PHP promotional strategy engine that enables various complex promotional logics (money off, discounts, tiered offers, member discounts, etc.) in shopping carts to be implemented more elegantly and maintainably.
-
-**This project has been parsed by Zread. If you need a quick overview of the project, you can click here to view it：[Understand this project](https://zread.ai/zxc7563598/php-promotion-engine)**
+A **flexible and extensible** PHP promotion rule engine for shopping cart scenarios — supports discounts, tiered offers, member pricing, and more, implemented elegantly and maintainably.
 
 ---
 
-## 📦 Installation method
+## 📦 Installation
 
-Install this library using Composer：
+Install via Composer:
 
 ```bash
-composer require hejunjie/promotion-engine
+composer require mcjy/rule-engine
 ```
 
 ---
@@ -24,116 +22,108 @@ composer require hejunjie/promotion-engine
 ## 🚀 Usage
 
 ```php
-use Hejunjie\PromotionEngine\Models\Cart;
-use Hejunjie\PromotionEngine\Models\User;
-use Hejunjie\PromotionEngine\PromotionEngine;
-use Hejunjie\PromotionEngine\Rules;
+use Mcjy\RuleEngine\Models\Cart;
+use Mcjy\RuleEngine\Models\User;
+use Mcjy\RuleEngine\PromotionEngine;
+use Mcjy\RuleEngine\Rules;
 
 // Create user (VIP)
 $user = new User(vip: true);
 
-// Create a shopping cart (with 10 items, and the total price can cover various rules)
+// Create a shopping cart
 $cart = new Cart();
-$cart->addItem('商品A', 50, 1, ['snacks']);
-$cart->addItem('商品B', 60, 1, ['clothes']);
-$cart->addItem('商品C', 40, 1, ['clothes']);
-$cart->addItem('商品D', 100, 1, ['promo']);
-$cart->addItem('商品E', 30, 3, ['snacks']);
-$cart->addItem('商品F', 200, 1, ['electronics']);
+$cart->addItem('Product A', 50, 1, ['snacks']);
+$cart->addItem('Product B', 60, 1, ['clothes']);
+$cart->addItem('Product C', 40, 1, ['clothes']);
+$cart->addItem('Product D', 100, 1, ['promo']);
+$cart->addItem('Product E', 30, 3, ['snacks']);
+$cart->addItem('Product F', 200, 1, ['electronics']);
 
 // Initialize the promotion engine
 $engine = new PromotionEngine();
-// Explanation of promotion calculation mode:
+
+// Calculation modes:
 //
-// independent (independent mode):
-// Each rule calculates the discount amount separately based on the "original price of the product",
-// Finally, the discounts will be consolidated, and the total price will not be affected by intermediate calculations from other rules.
+// independent:
+//   Each rule calculates the discount separately based on the original product price.
+//   Discounts are aggregated at the end; intermediate results do not affect other rules.
 //
-// sequential (discount-on-discount mode):
-// Each rule continues to calculate based on the "previously calculated price", resulting in a "discount on discount" effect.
-// When a rule involves multiple products, the discount amount will be allocated based on the proportion of each product's original price in the total combined price,
-// To ensure that the price of each item is updated correctly in subsequent calculations.
+// sequential:
+//   Each rule continues calculating based on the previously adjusted price (discount-on-discount).
+//   When a rule involves multiple products, the discount is distributed proportionally.
 //
-// lock (locked mode):
-// Each item will only be discounted by one rule at most, and subsequent rules will not apply repeated discounts to items that have already been locked.
-// Applicable to business scenarios where "a certain product can only enjoy one discount" (such as flash sales, exclusive coupons, etc.).
+// lock:
+//   Each product can only be discounted by one rule. Subsequent rules skip already-locked items.
+//   Suitable for scenarios where only one promotion can apply per item (flash sales, exclusive coupons, etc.).
 $engine->setMode('independent');
 
-// Register all rules
-$engine->addRule(new Rules\FullDiscountRule(200, 0.9));  // 10% off for purchases over 200
-$engine->addRule(new Rules\FullQuantityReductionRule(3, 20));  // Buy 3 or more and get 20% off
-$engine->addRule(new Rules\NthItemDiscountRule(3, 0.5));  // Third item is 50% off
-$engine->addRule(new Rules\VipDiscountRule(0.95));  // 5% discount for VIP
-$engine->addRule(new Rules\FullQuantityDiscountRule(5, 0.9));  // 10% off for purchases of 5 items or more
-$engine->addRule(new Rules\FullReductionRule(100, 20));  // 20 off for purchases over 100
-$engine->addRule(new Rules\VipReductionRule(5));  // VIP: 5 yuan off
+// Register rules
+$engine->addRule(new Rules\FullDiscountRule(200, 0.9));           // 10% off over ¥200
+$engine->addRule(new Rules\FullQuantityReductionRule(3, 20));     // ¥20 off when buying 3+ items
+$engine->addRule(new Rules\NthItemDiscountRule(3, 0.5));          // 3rd item 50% off
+$engine->addRule(new Rules\VipDiscountRule(0.95));                // VIP 5% off
+$engine->addRule(new Rules\FullQuantityDiscountRule(5, 0.9));     // 10% off when buying 5+ items
+$engine->addRule(new Rules\FullReductionRule(100, 20));           // ¥20 off over ¥100
+$engine->addRule(new Rules\VipReductionRule(5));                  // VIP ¥5 off
 
-// Perform calculation
+// Calculate
 $result = $engine->calculate($cart, $user);
 
-// Print result (for manual verification)
-echo "\n=== test result ===\n";
-echo "original price: ¥{$result['original']}\n";
-echo "discount: -¥{$result['discount']}\n";
-echo "final: ¥{$result['final']}\n";
-echo "Discount Details:\n";
+// Print result
+echo "\n=== Result ===\n";
+echo "Original: ¥{$result['original']}\n";
+echo "Discount: -¥{$result['discount']}\n";
+echo "Final:    ¥{$result['final']}\n";
+echo "Details:\n";
 foreach ($result['details'] as $detail) {
     echo "- {$detail}\n";
 }
-
-// 输出内容：
-// === test result ===
-// original price: ¥540
-// discount: -¥200
-// final: ¥340
-// Discount Details:
-// - 指定商品满200元打0.9折 (-¥54)
-// - 指定商品满3件减20 (-¥20)
-// - 指定商品第3件打5折 (-¥20)
-// - VIP 0.95 折 (-¥27)
-// - 指定商品满5件打9折 (-¥54)
-// - 指定商品满100减20 (-¥20)
-// - VIP 立减 5 元 (-¥5)
-
 ```
-
-## 🛠️ Rule type (out-of-box)
-
-| 方法 | 说明 |
-|:-----|:-----|
-| FullDiscountRule | For purchases over X yuan, receive a Z% discount (Example: For purchases over 200 yuan, receive a 20% discount) | 
-| FullQuantityReductionRule | Buy X items and get Y yuan off (Example: Buy 3 items and get 20 yuan off) | 
-| NthItemDiscountRule | The Nth item is discounted by Z (Example: the 3rd item is discounted by 50%) | 
-| TieredDiscountRule | Enjoy a Z% discount when your purchase reaches X yuan (Example: 10% discount when your purchase reaches 100 yuan, 20% discount when your purchase reaches 200 yuan, 30% discount when your purchase reaches 500 yuan (whichever is the highest)) | 
-| VipDiscountRule | VIP users enjoy discounts (Example: 10% off for VIP) | 
-| FullQuantityDiscountRule | Buy X items and get Z% off (Example: Buy 3 items and get 10% off) | 
-| FullReductionRule | For purchases over X yuan, get Y yuan off (Example: for purchases over 100 yuan, get 20 yuan off)" | 
-| NthItemReductionRule | The Nth item is on special offer (Example: the 3rd item is priced at 9.9 yuan) | 
-| TieredReductionRule | Step discount: subtract Y yuan when the purchase reaches X yuan (Example: subtract 10 yuan when the purchase reaches 100 yuan, subtract 30 yuan when the purchase reaches 200 yuan, and subtract 80 yuan when the purchase reaches 500 yuan (whichever is the highest level)) | 
-| VipReductionRule | VIP users enjoy immediate discounts (Example: a discount of 5 yuan when ordering as a VIP) | 
-
-## 🎯 Purpose & Original Intent
-
-> **Why write this package?**
-
-In e-commerce, B2C, and retail systems, promotion logic is often scattered across Controller, Service, and if-else statements. Once there are numerous rules, maintenance becomes a nightmare.
-
-✅ I hope to **solve this problem using a 'rule engine + extensible policy class'**:
-
-- **Write each discount as a separate class** → clear, easy to test, reusable
-- **Supports multiple calculation modes** → `original` (based on original price) / `stack` (discount on discount)
-- **Easy to extend** → Adding new rules only requires `extends PromotionRule`
-
-👉 In this way, for future integrations of **new activities / membership levels / specific product category discounts**, it will only be necessary to create a new `Rule`, without the need for major code modifications.
 
 ---
 
-## 🤝 Welcome PR & contributions
+## 🛠️ Built-in Rule Types
 
-📢 **All pull requests (PRs) are welcome:**
+| Rule | Description |
+|:-----|:------------|
+| `FullDiscountRule` | X% off when total reaches threshold (e.g. 20% off over ¥200) |
+| `FullReductionRule` | ¥Y off when total reaches threshold (e.g. ¥20 off over ¥100) |
+| `FullQuantityDiscountRule` | X% off when buying N+ items (e.g. 10% off for 3+ items) |
+| `FullQuantityReductionRule` | ¥Y off when buying N+ items (e.g. ¥20 off for 3+ items) |
+| `TieredDiscountRule` | Tiered % discount — highest qualifying tier applies |
+| `TieredReductionRule` | Tiered fixed reduction — highest qualifying tier applies |
+| `NthItemDiscountRule` | Nth item at X% off (e.g. 3rd item 50% off) |
+| `NthItemReductionRule` | Nth item at a fixed special price (e.g. 3rd item ¥9.9) |
+| `VipDiscountRule` | VIP users get a % discount |
+| `VipReductionRule` | VIP users get a fixed reduction |
 
-- New promotional rules (such as coupons, buy-one-get-one-free, flash sales, etc.)
-- Optimize core logic (such as more flexible rule priorities, discount stacking strategies)
-- Unit testing (PHPUnit) or performance optimization
-- 
-👉 Fork this repository and submit a Pull Request, or create an issue to exchange ideas.
+---
+
+## 🧩 Extending with Custom Rules
+
+Implement `PromotionRuleInterface` to add your own rule:
+
+```php
+use Mcjy\RuleEngine\Contracts\PromotionRuleInterface;
+use Mcjy\RuleEngine\Models\Cart;
+use Mcjy\RuleEngine\Models\User;
+use Mcjy\RuleEngine\PromotionResult;
+
+class MyCustomRule implements PromotionRuleInterface
+{
+    public function apply(Cart $cart, User $user, array $eligibleIndexes = []): PromotionResult
+    {
+        // Your discount logic here
+    }
+
+    public function getApplicableItems(Cart $cart): array { /* ... */ }
+    public function getPriority(): int { return 1; }
+    public function getApplicableTags(): array { return []; }
+}
+```
+
+---
+
+## 📄 License
+
+MIT
