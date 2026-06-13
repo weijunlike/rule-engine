@@ -8,6 +8,12 @@
       "Mcjy\\RuleEngine\\": "src/"
     }
   },
+  "authors": [
+    {
+      "name": "weijun",
+      "email": "weijun.name@gmail.com"
+    }
+  ],
   "require": {
     "php": ">=7.4"
   }
